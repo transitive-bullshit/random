@@ -49,9 +49,11 @@ test.each([
   { name: 'integer', seed: 1 }
 ])('XOR128RNG matches seedrandom.xor128 for a $name seed', ({ seed }) => {
   const actual = new XOR128RNG(seed)
+
   const seedrandomXor128 = seedrandom.xor128 as unknown as (
     value: string | number
   ) => () => number
+
   const expected = seedrandomXor128(seed)
 
   expect(valuesAt(() => actual.next())).toEqual(valuesAt(expected))

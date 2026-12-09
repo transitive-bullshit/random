@@ -9,6 +9,7 @@ export function createRNG(seedOrRNG?: SeedOrRNG): RNG {
       if (seedOrRNG instanceof RNG) {
         return seedOrRNG
       }
+
       break
 
     case 'function':

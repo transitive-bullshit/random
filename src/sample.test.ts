@@ -9,6 +9,7 @@ function range(count: number): number[] {
 test('random.sample returns the correct number of elements', () => {
   const N = 10
   const src = range(N)
+
   for (let n = 0; n <= N; n++) {
     const sample = random.sample(src, n)
     expect(sample.length).toEqual(n)
@@ -18,6 +19,7 @@ test('random.sample returns the correct number of elements', () => {
 test('random.sample returns subsets', () => {
   const N = 10
   const src = range(N)
+
   for (let n = 0; n <= N; n++) {
     const sample = random.sample(src, n)
     assert.includeMembers(src, sample)
@@ -27,6 +29,7 @@ test('random.sample returns subsets', () => {
 test('random.sample does not return duplicates', () => {
   const N = 10
   const src = range(N)
+
   for (let n = 0; n <= N; n++) {
     const sample = random.sample(src, n)
     const unique = new Set(sample)
@@ -45,6 +48,7 @@ test(
     const src = range(N)
     const counts = Array.from({ length: N }, () => 0)
     let total = 0
+
     for (let i = 0; i < repeats; i++) {
       const sample = random.sample(src, Math.floor(Math.random() * N))
       total += sample.length
@@ -53,7 +57,9 @@ test(
         counts[v]! += 1
       }
     }
+
     const proportions = counts.map((c) => c / total)
+
     for (let i = 0; i < N; i++) {
       assert.closeTo(
         proportions[i]!,

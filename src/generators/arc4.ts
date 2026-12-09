@@ -40,6 +40,7 @@ export class ARC4RNG extends RNG {
 
     // Set up S using the standard key scheduling algorithm.
     let i = 0
+
     while (i <= 0xff) {
       S[i] = i++
     }

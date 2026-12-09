@@ -32,9 +32,11 @@ test(
     const r = random.clone(seedrandom('MjEzNGFlYzBiMDFmYjNjY2NhMTY2YzEy'))
     const a = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     const d = () => r.choice(a)!
+
     const mean = calcMean(d, (v) => {
       assert.isTrue(a.includes(v))
     })
+
     assert.closeTo(mean, 5.5, 0.05)
   }
 )
@@ -47,6 +49,7 @@ test(
   () => {
     const r = random.clone('NWNmMmU2MzVmNWY5MzQ1MzdhZjc0M2Zm')
     const a = [13, 'foo', { example: true }, false, null, 14.152]
+
     for (let i = 0; i < 1_000_000; ++i) {
       const s = r.choice(a)!
       assert.isTrue(a.includes(s))
@@ -62,6 +65,7 @@ test(
   () => {
     const r = random.clone('MzdkYTRkNTE4YWVjYThiNzkwMGI5YzA4')
     const a: any[] = []
+
     for (let i = 0; i < 1000; ++i) {
       const s = r.choice(a)
       assert.equal(s, undefined)
@@ -71,6 +75,7 @@ test(
 
 test('random.choice() with invalid input', () => {
   const r = random.clone('ZDJjM2IyNmFlNmVjNWQwMGZkMmY1Y2Nk')
+
   assert.throws(
     () => r.choice(5 as any),
     'Random.choice expected input to be an array, got number'
@@ -122,9 +127,11 @@ test(
     const a = [1, 2, 3, 4, 5]
     const weights = [1, 1, 1, 1, 1]
     const d = () => r.choice(a, weights)!
+
     const mean = calcMean(d, (v) => {
       assert.isTrue(a.includes(v))
     })
+
     assert.closeTo(mean, 3, 0.05)
   }
 )

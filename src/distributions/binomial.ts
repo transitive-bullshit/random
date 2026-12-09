@@ -14,6 +14,7 @@ export function binomial(random: Random, n = 1, p = 0.5) {
         x++
       }
     }
+
     return x
   }
 }

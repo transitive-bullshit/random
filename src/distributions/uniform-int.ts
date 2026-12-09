@@ -6,6 +6,7 @@ export function uniformInt(random: Random, min?: number, max?: number) {
     max = min === undefined ? 1 : min
     min = 0
   }
+
   min ??= 0
 
   numberValidator(min).isInt()

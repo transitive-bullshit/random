@@ -47,6 +47,7 @@ export function poisson(random: Random, lambda = 1) {
 
         if (v <= 0.86 * vR) {
           u = v / vR - 0.43
+
           return Math.floor(
             ((2 * a) / (0.5 - Math.abs(u)) + b) * u + lambda + 0.445
           )
@@ -61,6 +62,7 @@ export function poisson(random: Random, lambda = 1) {
         }
 
         const us = 0.5 - Math.abs(u)
+
         if (us < 0.013 && v > us) {
           continue
         }

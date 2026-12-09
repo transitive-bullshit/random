@@ -51,6 +51,7 @@ test('random.uniformInt(min, max) with large max', () => {
   const r = random.clone(seedrandom('YjQ2MGJiNDM3OWQ2YzUzNzA1MDdmMmQ0'))
   const min = 0
   const max = 14_206_147_658
+
   for (let i = 0; i < 100_000; ++i) {
     const d = r.int(min, max)
     assert.isTrue(d >= min)
@@ -61,6 +62,7 @@ test('random.uniformInt(min, max) with large max', () => {
 
 test('random.uniformInt(min, max) with non valid input', () => {
   const r = random.clone(seedrandom('ZDJjM2IyNmFlNmVjNWQwMGZkMmY1Y2Nk'))
+
   assert.throws(
     () => r.uniformInt(10.1, 42.1),
     'Expected number to be an integer, got 10.1'

@@ -10,6 +10,7 @@ import random from '../random'
 test('random.normal() produces numbers', () => {
   const r = random.clone(seedrandom('ZDJjM2IyNmFlNmVjNWQwMGZkMmY1Y2Nk'))
   const d = r.normal()
+
   for (let i = 0; i < 10_000; ++i) {
     const v = d()
     assert.isNumber(v)
@@ -25,6 +26,7 @@ const meanN = <T extends SeedOrRNG>(t: T) => {
     const v = d()
     sum += v
   }
+
   return sum / 10_000
 }
 

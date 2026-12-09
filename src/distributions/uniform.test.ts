@@ -58,6 +58,7 @@ const inMinMax = (d: distFn, min: number, max: number) => {
 test('random.uniform() is in [0, 1)', () => {
   const r = random.clone(seedrandom('ZDJjM2IyNmFlNmVjNWQwMGZkMmY1Y2Nk'))
   const d = r.uniform()
+
   for (let i = 0; i < 10_000; ++i) {
     const v = d()
     expect(v).toBeGreaterThanOrEqual(0)

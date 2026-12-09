@@ -6,6 +6,7 @@ export function irwinHall(random: Random, n = 1) {
 
   return () => {
     let sum = 0
+
     for (let i = 0; i < n; ++i) {
       sum += random.next()
     }

@@ -8,6 +8,7 @@ test('random.clone with seedrandom rng is consistent', () => {
   const r = random.clone(seedrandom('ZjExZDczNWQxY2NlZjUzYmRiZWU0ZGIz'))
   const d = r.uniform()
   const o: number[] = []
+
   for (let i = 0; i < 10; ++i) {
     const v = d()
     o.push(v)
@@ -20,6 +21,7 @@ test('random.clone with string seed is consistent', () => {
   const r = random.clone('MDUzNzM5ZGQwYWZlNWIzNjI5MDYwNWNm')
   const d = r.normal()
   const o: number[] = []
+
   for (let i = 0; i < 10; ++i) {
     const v = d()
     o.push(v)
@@ -47,6 +49,7 @@ test('random seed consistency', () => {
 
   for (let i = 0; i < 10; ++i) {
     const rng = new Random(seedrandom('my-seed'))
+
     if (i <= 0) {
       value = rng.float()
     } else {
@@ -56,6 +59,7 @@ test('random seed consistency', () => {
 
   for (let i = 0; i < 10; ++i) {
     const rng = new Random('my-seed')
+
     if (i <= 0) {
       value = rng.float()
     } else {
@@ -65,6 +69,7 @@ test('random seed consistency', () => {
 
   for (let i = 0; i < 10; ++i) {
     const rng = new Random(42)
+
     if (i <= 0) {
       value = rng.float()
     } else {
@@ -74,6 +79,7 @@ test('random seed consistency', () => {
 
   for (let i = 0; i < 10; ++i) {
     const rng = new Random('25')
+
     if (i <= 0) {
       value = rng.float()
     } else {

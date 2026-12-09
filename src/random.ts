@@ -214,6 +214,7 @@ export class Random {
     }
 
     const totalWeight = weights.reduce((sum, weight) => sum + weight, 0)
+
     if (totalWeight === 0) {
       throw new Error(
         'Random.choice expected at least one positive weight, got all zeros'
@@ -222,8 +223,10 @@ export class Random {
 
     const random = this.float(0, totalWeight)
     let cumulativeWeight = 0
+
     for (let i = 0; i < length; i++) {
       cumulativeWeight += weights[i]!
+
       if (random <= cumulativeWeight) {
         return array[i]
       }
@@ -244,11 +247,13 @@ export class Random {
         `Random.sample expected input to be an array, got ${typeof array}`
       )
     }
+
     if (k < 0 || k > array.length) {
       throw new Error(
         `Random.sample: k must be between 0 and array.length (${array.length}), got ${k}`
       )
     }
+
     return sparseFisherYates(this.rng, array, k)
   }
 
@@ -265,6 +270,7 @@ export class Random {
         `Random.sampler expected input to be an array, got ${typeof array}`
       )
     }
+
     if (k < 0 || k > array.length) {
       throw new Error(
         `Random.sampler: k must be between 0 and array.length (${array.length}), got ${k}`
@@ -500,6 +506,7 @@ export class Random {
         key,
         distribution: getter(this, ...args)
       }
+
       this._cache[label] = value
     }
 

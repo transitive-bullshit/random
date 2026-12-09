@@ -19,6 +19,7 @@ test('MathRandomRNG clones as a new wrapper over the global random source', () =
     .spyOn(Math, 'random')
     .mockReturnValueOnce(0.125)
     .mockReturnValueOnce(0.875)
+
   const rng = new MathRandomRNG()
   const clone = rng.clone()
 

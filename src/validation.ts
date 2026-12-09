@@ -12,6 +12,7 @@ export class NumberValidator {
     if (Number.isInteger(this.n)) {
       return this
     }
+
     throw new Error(`Expected number to be an integer, got ${this.n}`)
   }
 
@@ -19,6 +20,7 @@ export class NumberValidator {
     if (this.n > 0) {
       return this
     }
+
     throw new Error(`Expected number to be positive, got ${this.n}`)
   }
 
@@ -26,6 +28,7 @@ export class NumberValidator {
     if (this.n < v) {
       return this
     }
+
     throw new Error(`Expected number to be less than ${v}, got ${this.n}`)
   }
 
@@ -33,6 +36,7 @@ export class NumberValidator {
     if (this.n <= v) {
       return this
     }
+
     throw new Error(
       `Expected number to be less than or equal to ${v}, got ${this.n}`
     )
@@ -42,6 +46,7 @@ export class NumberValidator {
     if (this.n >= v) {
       return this
     }
+
     throw new Error(
       `Expected number to be greater than or equal to ${v}, got ${this.n}`
     )
@@ -51,6 +56,7 @@ export class NumberValidator {
     if (this.n > v) {
       return this
     }
+
     throw new Error(`Expected number to be greater than ${v}, got ${this.n}`)
   }
 }

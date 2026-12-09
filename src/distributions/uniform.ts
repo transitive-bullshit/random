@@ -5,6 +5,7 @@ export function uniform(random: Random, min?: number, max?: number) {
     max = min === undefined ? 1 : min
     min = 0
   }
+
   min ??= 0
 
   return () => {

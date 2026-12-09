@@ -79,6 +79,7 @@ test.each(builtInRNGs)(
   (_, createRNG) => {
     const instance = new Random(createRNG())
     const uniform = instance.uniform()
+
     const values = [
       ...Array.from({ length: 100 }, () => instance.next()),
       ...Array.from({ length: 100 }, uniform),
@@ -94,6 +95,7 @@ test.each(builtInRNGs)(
   (_, createRNG) => {
     const instance = new Random(createRNG())
     const uniform = instance.uniform(-10, 42)
+
     const values = [
       ...Array.from({ length: 100 }, uniform),
       ...Array.from({ length: 100 }, () => instance.float(-10, 42))
@@ -144,9 +146,11 @@ test.each(seededBuiltInRNGs)(
       { length: 100 },
       (_, index) => `test-seed-${index}`
     )
+
     const firstValues = seeds.map((seed) =>
       new Random(createRNG(seed)).uniform()()
     )
+
     const collisionRate = 1 - new Set(firstValues).size / firstValues.length
 
     expect(collisionRate).toBeLessThan(0.05)

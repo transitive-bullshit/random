@@ -172,9 +172,11 @@ test('Xoshiro128StarStarRNG returns 53-bit values in [0, 1)', () => {
   const values = sample('test-seed', 1000)
 
   expect(values.every((value) => value >= 0 && value < 1)).toBe(true)
+
   expect(
     values.every((value) => Number.isInteger(value * 0x20_00_00_00_00_00_00))
   ).toBe(true)
+
   expect(
     values.some((value) => !Number.isInteger(value * 0x1_00_00_00_00))
   ).toBe(true)
@@ -182,6 +184,7 @@ test('Xoshiro128StarStarRNG returns 53-bit values in [0, 1)', () => {
 
 test('Xoshiro128StarStarRNG distinguishes seeds beyond 32 bits', () => {
   const seeds = [0, 2 ** 32, '', '\0', '\0\0', 1, 1.9]
+
   const firstValues = seeds.map((seed) =>
     new Xoshiro128StarStarRNG(seed).next()
   )
