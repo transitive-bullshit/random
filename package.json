@@ -57,20 +57,20 @@
     "release": "release-it --only-version --github.release --github.autoGenerate"
   },
   "devDependencies": {
-    "@fisch0920/config": "^2.5.0",
+    "@fisch0920/config": "^3.0.1",
     "@total-typescript/ts-reset": "^0.6.1",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/seedrandom": "^3.0.8",
     "npm-run-all2": "^9.1.0",
-    "oxfmt": "^0.82.0",
-    "oxlint": "^1.97.0",
-    "oxlint-tsgolint": "^7.0.2009",
-    "release-it": "^21.2.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "release-it": "^21.3.0",
     "seedrandom": "^3.0.5",
     "simple-git-hooks": "^2.14.0",
-    "tsdown": "^0.23.9",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
+    "tsdown": "^0.23.11",
+    "tsrs": "^7.1.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
   "simple-git-hooks": {
@@ -85,5 +85,5 @@
   "engines": {
     "node": ">=20"
   },
-  "packageManager": "pnpm@12.28.0"
+  "packageManager": "pnpm@12.30.1"
 }
