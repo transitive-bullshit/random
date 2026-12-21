@@ -20,7 +20,10 @@ import { createRNG, shuffleInPlace, sparseFisherYates } from './utils'
 /**
  * Distribution function
  */
-type IDistFn<R> = (random: Random, ...argv: any) => R
+type IDistFn<R, Args extends unknown[]> = (
+  random: Random,
+  ...args: Args
+) => IDist<R>
 
 /**
  * Distribution
@@ -45,7 +48,7 @@ interface ICacheEntry<T> {
  */
 export class Random {
   protected _rng!: RNG
-  protected _cache: Record<string, ICacheEntry<any>> = {}
+  protected _cache: Record<string, ICacheEntry<unknown>> = {}
 
   constructor(seedOrRNG: SeedOrRNG = new MathRandomRNG()) {
     this._rng = createRNG(seedOrRNG)
@@ -334,7 +337,7 @@ export class Random {
    * @param {number} [max=1] - Upper bound (float, exclusive)
    */
   uniform(min?: number, max?: number): IDist<number> {
-    return this._memoize<number>('uniform', uniform, min, max)
+    return this._memoize('uniform', uniform, min, max)
   }
 
   /**
@@ -344,7 +347,7 @@ export class Random {
    * @param {number} [max=1] - Upper bound (integer, inclusive)
    */
   uniformInt(min?: number, max?: number): IDist<number> {
-    return this._memoize<number>('uniformInt', uniformInt, min, max)
+    return this._memoize('uniformInt', uniformInt, min, max)
   }
 
   /**
@@ -354,7 +357,7 @@ export class Random {
    * This method is analogous to flipping a coin.
    */
   uniformBoolean(): IDist<boolean> {
-    return this._memoize<boolean>('uniformBoolean', uniformBoolean)
+    return this._memoize('uniformBoolean', uniformBoolean)
   }
 
   // --------------------------------------------------------------------------
@@ -492,12 +495,11 @@ export class Random {
    * @param {function} getter - Function which generates a new distribution
    * @param {...*} args - Distribution-specific arguments
    */
-  protected _memoize<T>(
+  protected _memoize<T, Args extends unknown[]>(
     label: string,
-    getter: IDistFn<any>,
-    ...args: any[]
+    getter: IDistFn<T, Args>,
+    ...args: Args
   ): IDist<T> {
-    // return getter(this, ...args)
     const key = `${args.join(';')}`
     let value = this._cache[label]
 
@@ -510,7 +512,8 @@ export class Random {
       this._cache[label] = value
     }
 
-    return value.distribution
+    // Each label is associated with one distribution and result type.
+    return value.distribution as IDist<T>
   }
 }
 

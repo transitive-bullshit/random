@@ -19,6 +19,9 @@ export function createRNG(seedOrRNG?: SeedOrRNG): RNG {
     case 'string':
     case 'undefined':
       return new Xoshiro128StarStarRNG(seedOrRNG)
+
+    default:
+      break
   }
 
   throw new TypeError(`Invalid seed or RNG: ${String(seedOrRNG)}`)
