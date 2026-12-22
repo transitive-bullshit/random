@@ -1,6 +1,6 @@
 {
   "name": "random",
-  "version": "5.5.1",
+  "version": "5.6.0",
   "description": "Seedable random number generator supporting many common distributions.",
   "keywords": [
     "bates",
