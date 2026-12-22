@@ -238,7 +238,14 @@ test(
 test('random.choice() never picks a zero-weight item', () => {
   const r = new Random(() => 0)
   expect(r.choice(['never', 'always'], [0, 1])).toBe('always')
+})
 
-  // The total weight overflows to Infinity.
-  expect(r.choice(['a', 'b', 'never'], [1e308, 1e308, 0])).not.toBe('never')
+test.each([
+  [0, 'a'],
+  [0.49, 'a'],
+  [0.5, 'b'],
+  [1 - 2 ** -53, 'b']
+])('random.choice() handles overflowing weights for draw %s', (u, expected) => {
+  const r = new Random(() => u)
+  expect(r.choice(['a', 'b', 'never'], [1e308, 1e308, 0])).toBe(expected)
 })

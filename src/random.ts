@@ -216,7 +216,13 @@ export class Random {
       }
     }
 
-    const totalWeight = weights.reduce((sum, weight) => sum + weight, 0)
+    let totalWeight = weights.reduce((sum, weight) => sum + weight, 0)
+
+    if (totalWeight === Infinity) {
+      const maxWeight = weights.reduce((a, b) => Math.max(a, b), 0)
+      weights = weights.map((weight) => weight / maxWeight)
+      totalWeight = weights.reduce((sum, weight) => sum + weight, 0)
+    }
 
     if (totalWeight === 0) {
       throw new Error(
@@ -235,7 +241,7 @@ export class Random {
       }
     }
 
-    // Fallback for when the total weight overflows
+    // Fallback for RNGs which return values outside of [0, 1)
     return array[weights.findLastIndex((weight) => weight > 0)]
   }
 

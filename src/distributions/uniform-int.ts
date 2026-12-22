@@ -17,10 +17,7 @@ export function uniformInt(random: Random, min?: number, max?: number) {
   const upper = Math.max(min, max)
 
   return () => {
-    // Adding `lower` can round up to `upper + 1`.
-    return Math.min(
-      upper,
-      Math.floor(random.next() * (upper - lower + 1) + lower)
-    )
+    // Floor before adding `lower`, since the sum can round up to the next integer.
+    return Math.floor(random.next() * (upper - lower + 1)) + lower
   }
 }
