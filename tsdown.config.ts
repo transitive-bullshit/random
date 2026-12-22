@@ -6,7 +6,7 @@ export default defineConfig([
     outDir: 'dist',
     target: 'es2020',
     platform: 'neutral',
-    format: ['esm'],
+    format: ['esm', 'cjs'],
     sourcemap: true,
     minify: false,
     shims: true,
