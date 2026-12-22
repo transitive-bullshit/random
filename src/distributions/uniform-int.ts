@@ -12,7 +12,12 @@ export function uniformInt(random: Random, min?: number, max?: number) {
   numberValidator(min).isInt()
   numberValidator(max).isInt()
 
+  // A negative `max` with the default `min` arrives with its bounds reversed.
+  const lower = Math.min(min, max)
+  const upper = Math.max(min, max)
+
   return () => {
-    return Math.floor(random.next() * (max - min + 1) + min)
+    // Floor before adding `lower`, since the sum can round up to the next integer.
+    return Math.floor(random.next() * (upper - lower + 1)) + lower
   }
 }

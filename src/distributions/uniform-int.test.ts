@@ -68,3 +68,26 @@ test('random.uniformInt(min, max) with non valid input', () => {
     'Expected number to be an integer, got 10.1'
   )
 })
+
+test.each([
+  [1, 1],
+  [5, 10],
+  [-10, -5],
+  [1_700_000_000_000, 1_700_000_000_000]
+])('random.uniformInt(%s, %s) never rounds past max', (min, max) => {
+  expect(new Random(() => 1 - 2 ** -53).uniformInt(min, max)()).toBe(max)
+})
+
+test('random.uniformInt(max) with negative max includes both bounds', () => {
+  expect(new Random(() => 0).uniformInt(-5)()).toBe(-5)
+  expect(new Random(() => 1 - 2 ** -53).uniformInt(-5)()).toBe(0)
+})
+
+test('random.uniformInt(min, max) is unbiased for large bounds', () => {
+  const min = 2 ** 52
+  const at = (u: number) => new Random(() => u).uniformInt(min, min + 1)()
+
+  expect([0, 0.25, 0.49, 0.5, 0.75].map((u) => at(u) - min)).toEqual([
+    0, 0, 0, 1, 1
+  ])
+})

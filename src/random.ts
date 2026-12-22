@@ -216,7 +216,13 @@ export class Random {
       }
     }
 
-    const totalWeight = weights.reduce((sum, weight) => sum + weight, 0)
+    let totalWeight = weights.reduce((sum, weight) => sum + weight, 0)
+
+    if (totalWeight === Infinity) {
+      const maxWeight = weights.reduce((a, b) => Math.max(a, b), 0)
+      weights = weights.map((weight) => weight / maxWeight)
+      totalWeight = weights.reduce((sum, weight) => sum + weight, 0)
+    }
 
     if (totalWeight === 0) {
       throw new Error(
@@ -230,13 +236,13 @@ export class Random {
     for (let i = 0; i < length; i++) {
       cumulativeWeight += weights[i]!
 
-      if (random <= cumulativeWeight) {
+      if (random < cumulativeWeight) {
         return array[i]
       }
     }
 
-    // Fallback for floating point precision
-    return array[length - 1]
+    // Fallback for RNGs which return values outside of [0, 1)
+    return array[weights.findLastIndex((weight) => weight > 0)]
   }
 
   /**
@@ -249,6 +255,10 @@ export class Random {
       throw new TypeError(
         `Random.sample expected input to be an array, got ${typeof array}`
       )
+    }
+
+    if (!Number.isInteger(k)) {
+      throw new TypeError(`Random.sample: k must be an integer, got ${k}`)
     }
 
     if (k < 0 || k > array.length) {
@@ -274,16 +284,20 @@ export class Random {
       )
     }
 
+    if (!Number.isInteger(k)) {
+      throw new TypeError(`Random.sampler: k must be an integer, got ${k}`)
+    }
+
     if (k < 0 || k > array.length) {
       throw new Error(
         `Random.sampler: k must be between 0 and array.length (${array.length}), got ${k}`
       )
     }
 
-    const gen = this.rng
+    const copy = [...array]
 
     return () => {
-      return sparseFisherYates(gen, array, k)
+      return sparseFisherYates(this.rng, copy, k)
     }
   }
 
@@ -317,11 +331,10 @@ export class Random {
       )
     }
 
-    const gen = this.rng
     const copy = [...array]
 
     return () => {
-      shuffleInPlace(gen, copy)
+      shuffleInPlace(this.rng, copy)
       return [...copy]
     }
   }
@@ -463,7 +476,7 @@ export class Random {
   /**
    * Generates a [Pareto distribution](https://en.wikipedia.org/wiki/Pareto_distribution).
    *
-   * @param {number} [alpha=1] - Alpha
+   * @param {number} [alpha=1] - Alpha (alpha > 0)
    */
   pareto(alpha?: number): IDist<number> {
     return pareto(this, alpha)
