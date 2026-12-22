@@ -1,5 +1,5 @@
 import seedrandom from 'seedrandom'
-import { assert, test } from 'vitest'
+import { assert, expect, test } from 'vitest'
 
 import random from '../random'
 
@@ -18,6 +18,12 @@ test('random.pareto() invalid negative n input', () => {
 
   assert.throws(
     () => r.pareto(-1),
-    'Expected number to be greater than or equal to 0, got -1'
+    'Expected number to be greater than 0, got -1'
+  )
+})
+
+test('random.pareto() rejects alpha = 0', () => {
+  expect(() => random.pareto(0)).toThrow(
+    'Expected number to be greater than 0, got 0'
   )
 })

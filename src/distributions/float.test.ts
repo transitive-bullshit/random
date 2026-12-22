@@ -54,3 +54,12 @@ test('random.float() has a mean of 0.5', () => {
   const mean = sum / n
   assert.closeTo(mean, 0.5, 0.05)
 })
+
+test.each([
+  [1, 2, 2 - 2 ** -52],
+  [-1, 0, -(2 ** -53)],
+  [-2, -1, -1 - 2 ** -52],
+  [2, 1, 1 + 2 ** -52]
+])('random.float(%s, %s) excludes max', (min, max, expected) => {
+  expect(new Random(() => 1 - 2 ** -53).float(min, max)).toBe(expected)
+})

@@ -1,7 +1,7 @@
 import seedrandom from 'seedrandom'
-import { assert, test } from 'vitest'
+import { assert, expect, test } from 'vitest'
 
-import random from '../random'
+import random, { Random } from '../random'
 
 test('random.geometric() produces numbers', () => {
   const r = random.clone(seedrandom('ZDJjM2IyNmFlNmVjNWQwMGZkMmY1Y2Nk'))
@@ -29,4 +29,8 @@ test('random.geometric() invalid negative n input', () => {
     () => r.geometric(-1),
     'Expected number to be greater than 0, got -1'
   )
+})
+
+test('random.geometric() is finite when the source returns 0', () => {
+  expect(new Random(() => 0).geometric(0.5)()).toBe(55)
 })

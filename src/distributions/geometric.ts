@@ -6,6 +6,10 @@ export function geometric(random: Random, p = 0.5) {
   const invLogP = 1.0 / Math.log(1.0 - p)
 
   return () => {
-    return Math.floor(1 + Math.log(random.next()) * invLogP)
+    // `next()` can return 0, whose logarithm is infinite. Substitute half the
+    // smallest nonzero 53-bit draw.
+    const u = random.next() || 2 ** -54
+
+    return Math.floor(1 + Math.log(u) * invLogP)
   }
 }

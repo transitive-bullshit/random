@@ -1,7 +1,7 @@
 import seedrandom from 'seedrandom'
-import { assert, test } from 'vitest'
+import { assert, expect, test } from 'vitest'
 
-import random from './random'
+import random, { Random } from './random'
 
 type DistFn = () => number
 type TestFn = (sample: number) => void
@@ -234,3 +234,11 @@ test(
     assert.closeTo(frequency4, 0.7, 0.01)
   }
 )
+
+test('random.choice() never picks a zero-weight item', () => {
+  const r = new Random(() => 0)
+  expect(r.choice(['never', 'always'], [0, 1])).toBe('always')
+
+  // The total weight overflows to Infinity.
+  expect(r.choice(['a', 'b', 'never'], [1e308, 1e308, 0])).not.toBe('never')
+})

@@ -33,7 +33,14 @@ export function poisson(random: Random, lambda = 1) {
       let u = random.next()
 
       while (u > p) {
-        u = u - p
+        const next = u - p
+
+        // Rounding can leave a remainder that `p` is too small to reduce.
+        if (next === u) {
+          break
+        }
+
+        u = next
         p = (lambda * p) / ++x
       }
 
