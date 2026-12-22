@@ -22,6 +22,14 @@ Welcome to the most **random** module on npm! 😜
 npm install random
 ```
 
+Both ESM and CommonJS are supported:
+
+```ts
+import random from 'random'
+// or
+const { default: random } = require('random')
+```
+
 ## Usage <!-- omit in toc -->
 
 ```ts
