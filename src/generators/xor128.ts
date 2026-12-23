@@ -1,4 +1,5 @@
 import type { Seed } from '../types'
+import { randomSeed } from '../random-seed'
 import { RNG } from '../rng'
 
 export class XOR128RNG extends RNG {
@@ -9,7 +10,7 @@ export class XOR128RNG extends RNG {
   z: number
   w: number
 
-  constructor(seed: Seed = crypto.randomUUID()) {
+  constructor(seed: Seed = randomSeed()) {
     super()
 
     this._seed = seed

@@ -1,4 +1,5 @@
 import type { Seed } from '../types'
+import { randomSeed } from '../random-seed'
 import { RNG } from '../rng'
 import { mixKey } from '../utils'
 
@@ -26,7 +27,7 @@ export class ARC4RNG extends RNG {
   j: number
   S: number[]
 
-  constructor(seed: Seed = crypto.randomUUID()) {
+  constructor(seed: Seed = randomSeed()) {
     super()
 
     this._seed = seed

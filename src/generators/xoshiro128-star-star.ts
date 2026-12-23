@@ -1,4 +1,5 @@
 import type { Seed } from '../types'
+import { randomSeed } from '../random-seed'
 import { RNG } from '../rng'
 
 const UINT53_SIZE = 0x20_00_00_00_00_00_00
@@ -57,7 +58,7 @@ export class Xoshiro128StarStarRNG extends RNG {
   protected s2 = 0
   protected s3 = 0
 
-  constructor(seed: Seed = crypto.randomUUID()) {
+  constructor(seed: Seed = randomSeed()) {
     super()
 
     this._seed = seed

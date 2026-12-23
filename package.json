@@ -57,6 +57,7 @@
     "dev": "tsdown --watch",
     "pretest": "run-s build",
     "test": "run-p test:*",
+    "test:dist": "node --test test/dist.js",
     "test:format": "oxfmt --check",
     "test:lint": "oxlint",
     "test:typecheck": "tsc --noEmit",
@@ -94,7 +95,7 @@
     ]
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=18"
   },
   "packageManager": "pnpm@12.30.1"
 }

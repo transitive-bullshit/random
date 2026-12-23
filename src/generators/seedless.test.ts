@@ -17,6 +17,7 @@ const seedlessGenerators: Array<[string, () => RNG, (seed: string) => RNG]> = [
 
 afterEach(() => {
   vi.restoreAllMocks()
+  vi.unstubAllGlobals()
 })
 
 test.each(seedlessGenerators)(
@@ -33,5 +34,14 @@ test.each(seedlessGenerators)(
     expect(Array.from({ length: 16 }, () => implicit.next())).toEqual(
       Array.from({ length: 16 }, () => expected.next())
     )
+  }
+)
+
+test.each(seedlessGenerators)(
+  '%s falls back to Math.random without a global crypto',
+  (_, createImplicit) => {
+    vi.stubGlobal('crypto', undefined)
+
+    expect(createImplicit().next()).not.toBe(createImplicit().next())
   }
 )
