@@ -13,7 +13,7 @@ jobs:
         node-version:
           - 22
           - 24
-          - 25
+          - 26
 
     steps:
       - uses: actions/checkout@v7
@@ -25,3 +25,34 @@ jobs:
 
       - run: pnpm install --frozen-lockfile --strict-peer-dependencies
       - run: pnpm test
+
+  # The dev toolchain requires Node.js 22+, so build with a newer version and
+  # then test the built package on the older versions which it supports.
+  test-dist:
+    name: Test build on Node.js ${{ matrix.node-version }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version:
+          - 18
+          - 20
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: 'pnpm'
+
+      - run: pnpm install --frozen-lockfile --strict-peer-dependencies
+      - run: pnpm build
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          package-manager-cache: false
+
+      - run: node --test test/dist.js
