@@ -530,4 +530,4 @@ export class Random {
   }
 }
 
-export default new Random()
+export default /* @__PURE__ */ new Random()
